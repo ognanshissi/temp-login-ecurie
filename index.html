@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Page de Connexion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="LoginPage.css"> <!-- lien vers ton CSS -->
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-content">
+      <div class="logo-container">
+        <img width="150" height="80" class="logo-logi" src="img/black-logo.svg" alt="Ecurie Assurance Logo" />
+      </div>
+      <div class="login-form">
+        <h2>Je me connecte</h2>
+        <h4>Vous n’avez pas de compte ? <b>Créer maintenant</b></h4>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Entrez votre email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <div class="password-input-container">
+              <input type="password" id="password" placeholder="Entrez votre mot de passe" required />
+              <button type="button" class="password-toggle" onclick="togglePassword()">
+                <img src="img/eye.svg" alt="Afficher le mot de passe" />
+              </button>
+            </div>
+            <div class="divider"></div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" /> Se souvenir de moi
+            </label>
+            <button type="button" class="forgot-password">Mot de passe oublié ?</button>
+          </div>
+
+          <button type="submit" class="login-button">Se connecter</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="login-info">
+      <div class="gradient-background"></div>
+      <img width="170" height="100" class="logo-info" src="img/logo_transparent.svg" alt="Ecurie Assurance Logo" />
+      <div class="info-content">
+        <h2>Découvrez tous nos produits et services</h2>
+        <p>Vous recherchez un fournisseur d’assurance pour répondre aux besoins de vos clients et cela sans engagement ?</p>
+        <button type="button" class="more">En savoir +</button>
+      </div>
+      <div class="info-bottom">
+        <h1>Développer votre activité</h1>
+        <p>La mise en place d’une relation gagnant-gagnant en vous faisant profiter des conseils de nos experts techniques pour booster votre activité.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+      } else {
+        passwordInput.type = 'password';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      console.log('Login attempt:', { email, password });
+      // Ajouter ici la logique de connexion avec ton backend
+    });
+  </script>
+
+</body>
+</html>
